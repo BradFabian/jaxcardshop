@@ -1,0 +1,39 @@
+/*
+ * Jax Card Shop brand layer, loaded after base.css.
+ *
+ * Typography split (see CLAUDE.md):
+ * - Montserrat (Shopify font library, set in theme settings) for body, UI,
+ *   navigation and regular headings (h3-h5, product and card titles).
+ * - Bangers (self-hosted, SIL OFL 1.1; license in docs/licenses/Bangers-OFL.txt)
+ *   for expressive display headings only: h1, h2, .h0-.h2.
+ */
+
+/* The Bangers @font-face lives in layout/theme.liquid so its URL comes from
+   asset_url and matches the preload exactly (no double download). */
+
+:root {
+  /* Impact is a close condensed fallback, which limits layout shift on swap. */
+  --font-display-family: 'Bangers', Impact, 'Arial Narrow Bold', sans-serif;
+}
+
+h1,
+h2,
+.h0,
+.h1,
+.h2 {
+  font-family: var(--font-display-family);
+  font-style: normal;
+  /* Bangers ships a single weight; never let the browser fake bold. */
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: 0.02em;
+}
+
+/* Card identity must stay easy to read: keep product page titles in Montserrat. */
+.product__title h1,
+.product__title .h1 {
+  font-family: var(--font-heading-family);
+  font-style: var(--font-heading-style);
+  font-weight: var(--font-heading-weight);
+  letter-spacing: normal;
+}
