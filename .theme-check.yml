@@ -1,0 +1,21 @@
+# Theme Check config for Jax Card Shop (Dawn 16.2.0).
+# Goal: keep signal for our own changes; silence known stock-Dawn noise only.
+
+extends: theme-check:recommended
+
+# English-only storefront for now. Stock Dawn's non-English locale files are
+# missing ~35k keys, and every key we add to en.default would add more noise.
+# Re-enable if the store adds languages.
+MatchingTranslations:
+  enabled: false
+
+# Stock Dawn uses newer Liquid features the bundled checker doesn't recognize yet.
+UnknownFilter:
+  ignore:
+    - snippets/product-disclosures.liquid # applicable_disclosures
+    - snippets/cart-disclosure-indicator.liquid # applicable_disclosures
+
+UndefinedObject:
+  ignore:
+    - layout/theme.liquid # scheme_classes
+    - layout/password.liquid # scheme_classes
