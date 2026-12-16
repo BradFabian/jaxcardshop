@@ -14,7 +14,12 @@
 :root {
   /* Impact is a close condensed fallback, which limits layout shift on swap. */
   --font-display-family: 'Bangers', Impact, 'Arial Narrow Bold', sans-serif;
+  --jax-yellow: #ffcf33;
+  /* Original hand-drawn "crayon" swoosh: tapered stroke rising to the right.
+     Used as a mask so its color comes from --jax-yellow. */
+  --jax-swoosh: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8.5C50 6.5 130 3.5 198 1 165 6 95 11 14 11.9 6 12.2.8 10.8 2 8.5z'/%3E%3C/svg%3E");
 }
+
 
 /* ---------- Display headings ----------
    Dawn marks real display headings with h0/h1/h2 size classes. Bare <h2> is
@@ -49,16 +54,44 @@ h1,
   font-weight: var(--font-body-weight-bold);
 }
 
-/* Current page: thick golden-yellow underline (brand accent). The link also
-   carries aria-current, so the underline is not the only indicator. */
-.header__active-menu-item {
-  text-decoration-color: rgb(var(--color-button));
-  text-decoration-thickness: 0.3rem;
-  text-underline-offset: 0.6rem;
+/* Replace Dawn's thin text underline with the crayon swoosh.
+   Current page: always shown (the link also carries aria-current, so the
+   swoosh is not the only indicator). Hover and keyboard focus: swoosh grows in. */
+.header__menu-item span {
+  position: relative;
 }
 
+.header__menu-item:hover span,
+.header__active-menu-item,
 .header__menu-item:hover .header__active-menu-item {
-  text-decoration-thickness: 0.3rem;
+  text-decoration: none;
+}
+
+.header__menu-item > span::after {
+  content: '';
+  position: absolute;
+  left: -0.2rem;
+  right: -0.2rem;
+  bottom: -1.1rem;
+  height: 1.2rem;
+  background-color: var(--jax-yellow);
+  -webkit-mask: var(--jax-swoosh) no-repeat center / 100% 100%;
+  mask: var(--jax-swoosh) no-repeat center / 100% 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+.header__menu-item > .header__active-menu-item::after,
+.header__menu-item:hover > span::after,
+.header__menu-item:focus-visible > span::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .header__menu-item > span::after {
+    transition: transform var(--duration-short) ease;
+  }
 }
 
 /* ---------- Footer ---------- */
@@ -66,4 +99,98 @@ h1,
   font-family: var(--font-heading-family);
   font-weight: var(--font-heading-weight);
   letter-spacing: normal;
+}
+
+/* Brand column: badge, name, tagline with the crayon swoosh. */
+.footer-block__brand-info .footer-block__image-wrapper {
+  margin-bottom: 1.6rem;
+}
+
+.footer-block__brand-info .rte p {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 1.6rem;
+}
+
+.footer-block__brand-info .rte p::after {
+  content: '';
+  position: absolute;
+  left: -0.2rem;
+  right: -0.2rem;
+  bottom: -1.2rem;
+  height: 1.2rem;
+  background-color: var(--jax-yellow);
+  -webkit-mask: var(--jax-swoosh) no-repeat center / 100% 100%;
+  mask: var(--jax-swoosh) no-repeat center / 100% 100%;
+  pointer-events: none;
+}
+
+/* ---------- Footer newsletter ("Stay in the loop") ---------- */
+.footer-block__newsletter {
+  /* Scoped input look: rounded, solid light border. */
+  --inputs-radius: 8px;
+  --inputs-radius-outset: 9px;
+  --inputs-border-opacity: 0.85;
+  text-align: left;
+}
+
+.footer-block__newsletter .footer-block__heading {
+  margin-bottom: 0.8rem;
+}
+
+.footer-block__newsletter-subtext {
+  margin: 0 0 1.6rem;
+  color: rgba(var(--color-foreground), 0.85);
+  font-size: 1.4rem;
+}
+
+.footer-block__newsletter .footer__newsletter {
+  align-items: flex-start;
+}
+
+/* Yellow submit tab attached to the right edge of the field. */
+.footer-block__newsletter .newsletter-form__button,
+.footer-block__newsletter .newsletter-form__button:focus {
+  width: 5.2rem;
+  right: 0;
+  background-color: var(--jax-yellow);
+  color: #333333;
+  border-radius: 0 var(--inputs-radius) var(--inputs-radius) 0;
+  box-shadow: none;
+}
+
+.footer-block__newsletter .newsletter-form__button:hover {
+  background-color: #ffd95c;
+}
+
+/* Keep a clearly visible focus ring for keyboard users. */
+.footer-block__newsletter .newsletter-form__button:focus-visible {
+  background-color: var(--jax-yellow);
+  outline: 0.2rem solid rgb(var(--color-foreground));
+  outline-offset: 0.3rem;
+  box-shadow: none;
+}
+
+.footer-block__newsletter .newsletter-form__button .svg-wrapper {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+/* Desktop: newsletter sits as a right-hand column beside the link columns. */
+@media screen and (min-width: 990px) {
+  .footer__content-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 4rem;
+  }
+
+  .footer__content-top > .footer__blocks-wrapper {
+    flex: 1 1 auto;
+  }
+
+  .footer__content-top > .footer-block--newsletter {
+    flex: 0 0 34rem;
+    flex-wrap: wrap;
+    margin-top: 0;
+  }
 }

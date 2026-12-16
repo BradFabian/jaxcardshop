@@ -170,6 +170,10 @@
               {%- if section.settings.newsletter_heading != blank -%}
                 <h2 class="footer-block__heading inline-richtext">{{ section.settings.newsletter_heading }}</h2>
               {%- endif -%}
+              {%- comment -%}Jax: optional subtext under the newsletter heading.{%- endcomment -%}
+              {%- if section.settings.newsletter_subtext != blank -%}
+                <p class="footer-block__newsletter-subtext">{{ section.settings.newsletter_subtext }}</p>
+              {%- endif -%}
               {%- form 'customer', id: 'ContactFooter', class: 'footer__newsletter newsletter-form' -%}
                 <input type="hidden" name="contact[tags]" value="newsletter">
                 <div class="newsletter-form__field-wrapper">
@@ -446,6 +450,11 @@
       "id": "newsletter_heading",
       "default": "t:sections.footer.settings.newsletter_heading.default",
       "label": "t:sections.footer.settings.newsletter_heading.label"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "newsletter_subtext",
+      "label": "Newsletter subtext"
     },
     {
       "type": "header",
