@@ -17,8 +17,8 @@
         "announcement-bar-0": {
           "type": "announcement",
           "settings": {
-            "text": "Welcome to our store",
-            "link": ""
+            "text": "From My Collection to Yours — Shop All Cards",
+            "link": "shopify://collections/all"
           }
         }
       },

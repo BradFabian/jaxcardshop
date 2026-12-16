@@ -13,10 +13,46 @@
   "sections": {
     "footer": {
       "type": "footer",
+      "blocks": {
+        "brand": {
+          "type": "text",
+          "settings": {
+            "heading": "Jax Card Shop",
+            "subtext": "<p>From My Collection to Yours.</p>"
+          }
+        },
+        "shop": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Shop",
+            "menu": "footer-shop"
+          }
+        },
+        "trade": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Trade",
+            "menu": "footer-trade"
+          }
+        },
+        "about": {
+          "type": "link_list",
+          "settings": {
+            "heading": "About",
+            "menu": "footer-about"
+          }
+        }
+      },
+      "block_order": [
+        "brand",
+        "shop",
+        "trade",
+        "about"
+      ],
       "settings": {
         "color_scheme": "scheme-4",
         "newsletter_enable": true,
-        "newsletter_heading": "Subscribe to our emails",
+        "newsletter_heading": "Join our newsletter",
         "enable_follow_on_shop": true,
         "show_social": true,
         "enable_country_selector": true,
