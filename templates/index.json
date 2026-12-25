@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "jax_hero": {
@@ -6,6 +15,7 @@
         "card_left": {
           "type": "card",
           "settings": {
+            "product": "pkm-sit-049-195-near-mint-normal-english",
             "finish": "auto",
             "rotation": -15
           }
@@ -13,6 +23,7 @@
         "card_center": {
           "type": "card",
           "settings": {
+            "product": "gengar-050-088-cosmos-holo-blister-exclusives-ble",
             "finish": "auto",
             "rotation": 0
           }
@@ -20,6 +31,7 @@
         "card_right": {
           "type": "card",
           "settings": {
+            "product": "pkm-hif-37-68-near-mint-normal-english",
             "finish": "auto",
             "rotation": 15
           }
@@ -46,20 +58,19 @@
     "featured_collection": {
       "type": "featured-collection",
       "settings": {
+        "collection": "all",
+        "products_to_show": 8,
         "title": "Featured products",
         "heading_size": "h2",
         "description": "",
         "show_description": false,
         "description_style": "body",
-        "collection": "all",
-        "products_to_show": 8,
         "columns_desktop": 4,
-        "color_scheme": "scheme-1",
+        "enable_desktop_slider": false,
         "full_width": false,
         "show_view_all": true,
         "view_all_style": "solid",
-        "enable_desktop_slider": false,
-        "swipe_on_mobile": false,
+        "color_scheme": "scheme-1",
         "image_ratio": "adapt",
         "image_shape": "default",
         "show_secondary_image": true,
@@ -67,6 +78,7 @@
         "show_rating": false,
         "quick_add": "none",
         "columns_mobile": "2",
+        "swipe_on_mobile": false,
         "padding_top": 44,
         "padding_bottom": 36
       }
