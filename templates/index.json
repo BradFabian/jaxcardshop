@@ -16,6 +16,7 @@
           "type": "card",
           "settings": {
             "product": "pkm-sit-049-195-near-mint-normal-english",
+            "card_image": "shopify://shop_images/pikcachu.jpg",
             "finish": "auto",
             "rotation": -15
           }
@@ -24,6 +25,7 @@
           "type": "card",
           "settings": {
             "product": "gengar-050-088-cosmos-holo-blister-exclusives-ble",
+            "card_image": "shopify://shop_images/gengar-holo.jpg",
             "finish": "auto",
             "rotation": 0
           }
@@ -32,6 +34,7 @@
           "type": "card",
           "settings": {
             "product": "pkm-hif-37-68-near-mint-normal-english",
+            "card_image": "shopify://shop_images/cubone.jpg",
             "finish": "auto",
             "rotation": 15
           }
