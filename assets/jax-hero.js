@@ -5,6 +5,8 @@
  * - Fine pointer (mouse/pen): the card under the pointer tilts toward it, lifts,
  *   comes to the front and its glare/foil follow, driven by a spring. The
  *   animation loop only runs while something is moving and stops once settled.
+ *   The card under the pointer is chosen from the resting stack (one stage-level
+ *   listener), so raising a card never steals hover from its neighbours.
  * - Touch (hover: none): one-time staggered shine sweep (CSS) when the hero
  *   first scrolls into view.
  * - Reduced motion: nothing is set up; cards stay at rest.
@@ -74,6 +76,7 @@
       this.observer = null;
       (this.cards || []).forEach((card) => this.clearCard(card));
       this.cards = [];
+      this.activeCard = null;
     }
 
     /* ---------- Fine pointer ---------- */
@@ -82,13 +85,18 @@
       const { signal } = this.abortController;
       const strength = parseFloat(getComputedStyle(this).getPropertyValue('--jax-strength')) || 1;
       this.maxTilt = MAX_TILT_DEG * strength;
+      this.activeCard = null;
+      this.stage = this.querySelector('.jax-hero__stage');
+      if (!this.stage) return;
 
-      this.querySelectorAll('.jax-card:not(.jax-card--placeholder)').forEach((el) => {
+      this.querySelectorAll('.jax-card:not(.jax-card--placeholder)').forEach((el, index) => {
         const cardStyle = getComputedStyle(el);
         const restAngle = parseFloat(cardStyle.getPropertyValue('--jax-rest-rotate')) || 0;
         const depth = parseFloat(cardStyle.getPropertyValue('--jax-depth')) || 0;
-        const card = {
+        this.cards.push({
           el,
+          index,
+          restZ: parseFloat(cardStyle.getPropertyValue('--jax-z')) || 0,
           // Resting transform (mirrors jax-hero.css) so the pointer can be mapped into card space.
           angle: (-restAngle * Math.PI) / 180,
           scale: 1 - depth * 0.08,
@@ -96,52 +104,60 @@
           current: { ...REST },
           velocity: { px: 0, py: 0, tx: 0, ty: 0, a: 0 },
           target: { ...REST },
-        };
-        this.cards.push(card);
-        el.addEventListener('pointerenter', (event) => this.onEnter(card, event), { signal });
-        el.addEventListener('pointermove', (event) => this.onMove(card, event), { signal });
-        el.addEventListener('pointerleave', (event) => this.onLeave(card, event), { signal });
+        });
       });
+
+      // Which card is "under" the pointer is decided from the RESTING stack (higher resting
+      // z first, then later in the DOM), never from the live z-index. Raising the active card
+      // for the effect therefore can't steal hover from its neighbours, and a card that is
+      // still settling can't block the next one. The active card is always raised, so a
+      // click still lands on the card the visitor sees.
+      this.hitOrder = [...this.cards].sort((a, b) => b.restZ - a.restZ || b.index - a.index);
+
+      // One listener for the whole stage: any movement activates the right card, even if
+      // the pointer was already over it (page load, scroll, theme editor reload).
+      this.stage.addEventListener('pointermove', (event) => this.onPointerMove(event), { signal });
+      this.stage.addEventListener('pointerleave', () => this.setActive(null), { signal });
+
+      // Back/forward cache: the pointer may have left while we were away; start from rest.
+      window.addEventListener(
+        'pageshow',
+        (event) => {
+          if (event.persisted) this.setActive(null);
+        },
+        { signal }
+      );
 
       // Theme editor: selecting a card block shows it at rest.
       document.addEventListener(
         'shopify:block:select',
         (event) => {
-          const card = this.cards.find((c) => c.el === event.target);
-          if (card) this.onLeave(card);
+          if (this.activeCard && this.activeCard.el === event.target) this.setActive(null);
         },
         { signal }
       );
     }
 
-    onEnter(card, event) {
+    onPointerMove(event) {
       if (event.pointerType === 'touch') return;
-      card.active = true;
-      this.cards.forEach((other) => {
-        if (other !== card && other.el.style.zIndex) other.el.style.zIndex = Z_SETTLING;
-      });
-      card.el.style.zIndex = Z_ACTIVE;
-      card.el.classList.add('is-active');
-      this.onMove(card, event);
-    }
 
-    onMove(card, event) {
-      if (event.pointerType === 'touch' || !card.active) return;
-      // Map the pointer into the card's own (un-rotated, un-scaled) space. The bounding
-      // box center is the card's center regardless of rotation; this is consistent across
-      // browsers, unlike offsetX/Y on transformed elements.
-      const rect = card.el.getBoundingClientRect();
-      const dx = event.clientX - (rect.left + rect.width / 2);
-      const dy = event.clientY - (rect.top + rect.height / 2);
-      const cos = Math.cos(card.angle);
-      const sin = Math.sin(card.angle);
-      const localX = (dx * cos - dy * sin) / card.scale;
-      const localY = (dx * sin + dy * cos) / card.scale;
-      const width = card.el.offsetWidth || 1;
-      const height = card.el.offsetHeight || 1;
-      const px = clamp((localX / width + 0.5) * 100, 0, 100);
-      const py = clamp((localY / height + 0.5) * 100, 0, 100);
-      card.target = {
+      let hit = null;
+      let point = null;
+      for (const card of this.hitOrder) {
+        const candidate = this.toCardSpace(card, event);
+        if (Math.abs(candidate.x) <= 0.5 && Math.abs(candidate.y) <= 0.5) {
+          hit = card;
+          point = candidate;
+          break;
+        }
+      }
+
+      this.setActive(hit);
+      if (!hit) return;
+
+      const px = clamp((point.x + 0.5) * 100, 0, 100);
+      const py = clamp((point.y + 0.5) * 100, 0, 100);
+      hit.target = {
         px,
         py,
         ty: ((px - 50) / 50) * this.maxTilt,
@@ -151,10 +167,39 @@
       this.start();
     }
 
-    onLeave(card) {
-      card.active = false;
-      card.target = { ...REST };
-      if (card.el.style.zIndex) card.el.style.zIndex = Z_SETTLING;
+    // Pointer position in the card's own (un-rotated, un-scaled) space, as fractions of its
+    // size from the center: -0.5..0.5 means inside. The card element itself never moves on
+    // hover (only its inner rotator does), so its box is a stable hit area. The bounding
+    // box center is the card's center regardless of rotation, which is consistent across
+    // browsers, unlike offsetX/Y on transformed elements.
+    toCardSpace(card, event) {
+      const rect = card.el.getBoundingClientRect();
+      const dx = event.clientX - (rect.left + rect.width / 2);
+      const dy = event.clientY - (rect.top + rect.height / 2);
+      const cos = Math.cos(card.angle);
+      const sin = Math.sin(card.angle);
+      return {
+        x: (dx * cos - dy * sin) / card.scale / (card.el.offsetWidth || 1),
+        y: (dx * sin + dy * cos) / card.scale / (card.el.offsetHeight || 1),
+      };
+    }
+
+    setActive(card) {
+      if (card === this.activeCard) return;
+
+      const previous = this.activeCard;
+      if (previous) {
+        previous.active = false;
+        previous.target = { ...REST };
+        previous.el.style.zIndex = Z_SETTLING;
+      }
+
+      this.activeCard = card;
+      if (card) {
+        card.active = true;
+        card.el.style.zIndex = Z_ACTIVE;
+        card.el.classList.add('is-active');
+      }
       this.start();
     }
 

@@ -148,10 +148,10 @@ A new `jax-hero` section built from scratch with our own CSS and plain JavaScrip
 - **Layout** (as in `.claude/references/savor-homepage.png`):
   - Left: the headline, tagline and button, as real text (never part of an image).
   - Right: three overlapping card blocks.
-- **Starting lineup:**
-  - Left: Cubone, 37/68, at −15°.
+- **Starting lineup** (left and right swapped on purpose by the client during the build, 2026-12-24):
+  - Left: Pikachu, 049/195, at −15°.
   - Center: **Gengar, 050/088 (holo)**, at 0°, in front and largest.
-  - Right: Pikachu, 049/195, at +15°.
+  - Right: Cubone, 37/68, at +15°.
   - The cards and angles can be changed in the theme editor.
 - **Links:** each card links to its product page.
 - **Card image:** the uploaded clean card-front image (63:88) if there is one, otherwise the product's main photo. The image is cropped to the card shape with rounded corners.

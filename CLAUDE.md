@@ -34,7 +34,7 @@ Build and maintain jaxcardshop.com, an independent trading-card shop founded by 
 
 ### Interactive hero
 Reference: https://github.com/simeydotme/pokemon-cards-css . Recreate the visual effect independently using standard CSS and vanilla JS; do not copy GPL code or third-party textures without reviewing licenses and obtaining approval. Use actual approved card images, not fabricated inventory images.
-- Three cards: left (-15 degrees), center foreground, right (+15 degrees); launch lineup Cubone left, Gengar holo center, Pikachu right (see .claude/feature/pokemon_interactive_section/feature.md). Configurable products, images, finish (Auto from custom.finish / Common / Holo), rotations, spacing, effect intensity, height and color scheme.
+- Three cards: left (-15 degrees), center foreground, right (+15 degrees); launch lineup Pikachu left, Gengar holo center, Cubone right (see .claude/feature/pokemon_interactive_section/feature.md). Configurable products, images, finish (Auto from custom.finish / Common / Holo), rotations, spacing, effect intensity, height and color scheme.
 - Suggested files: sections/jax-hero.liquid, assets/jax-hero.css, assets/jax-hero.js, snippets/jax-holo-card.liquid. Adapt to existing conventions.
 - Pointer-driven tilt and foil gradients, scoped per section instance; reset on pointer leave. No continuous animation loop when idle. Handle theme editor section reloads and cleanup.
 - Touch: no tilt; a one-time shine sweep when the hero enters the viewport, tap opens the product. Reduced motion: fully static (no tilt, sweep or transitions). No device motion permission. Keep CTA accessible and ensure overlapping cards do not obstruct links.
