@@ -84,8 +84,14 @@
       this.maxTilt = MAX_TILT_DEG * strength;
 
       this.querySelectorAll('.jax-card:not(.jax-card--placeholder)').forEach((el) => {
+        const cardStyle = getComputedStyle(el);
+        const restAngle = parseFloat(cardStyle.getPropertyValue('--jax-rest-rotate')) || 0;
+        const depth = parseFloat(cardStyle.getPropertyValue('--jax-depth')) || 0;
         const card = {
           el,
+          // Resting transform (mirrors jax-hero.css) so the pointer can be mapped into card space.
+          angle: (-restAngle * Math.PI) / 180,
+          scale: 1 - depth * 0.08,
           active: false,
           current: { ...REST },
           velocity: { px: 0, py: 0, tx: 0, ty: 0, a: 0 },
@@ -121,11 +127,20 @@
 
     onMove(card, event) {
       if (event.pointerType === 'touch' || !card.active) return;
+      // Map the pointer into the card's own (un-rotated, un-scaled) space. The bounding
+      // box center is the card's center regardless of rotation; this is consistent across
+      // browsers, unlike offsetX/Y on transformed elements.
+      const rect = card.el.getBoundingClientRect();
+      const dx = event.clientX - (rect.left + rect.width / 2);
+      const dy = event.clientY - (rect.top + rect.height / 2);
+      const cos = Math.cos(card.angle);
+      const sin = Math.sin(card.angle);
+      const localX = (dx * cos - dy * sin) / card.scale;
+      const localY = (dx * sin + dy * cos) / card.scale;
       const width = card.el.offsetWidth || 1;
       const height = card.el.offsetHeight || 1;
-      // offsetX/Y are relative to the card in its own (rotated) coordinate space.
-      const px = clamp((event.offsetX / width) * 100, 0, 100);
-      const py = clamp((event.offsetY / height) * 100, 0, 100);
+      const px = clamp((localX / width + 0.5) * 100, 0, 100);
+      const py = clamp((localY / height + 0.5) * 100, 0, 100);
       card.target = {
         px,
         py,

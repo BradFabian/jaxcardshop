@@ -55,6 +55,8 @@
 }
 
 .jax-hero__content {
+  /* Heading sizes scale with this column so "COLLECTION." always fits. */
+  container-type: inline-size;
   text-align: center;
 }
 
@@ -64,46 +66,99 @@
   }
 }
 
-.jax-hero__heading {
+/* Subtle comic light burst behind the cards (restrained, no image). */
+.jax-hero {
   position: relative;
-  margin: 0 0 1.6rem;
-  padding-bottom: 0.25em;
-  font-size: clamp(4.4rem, 8vw, 8rem);
-  line-height: 0.95;
+  isolation: isolate;
+}
+
+.jax-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse 55% 70% at 72% 50%, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0) 70%),
+    repeating-conic-gradient(
+      from 0deg at 72% 50%,
+      rgba(255, 255, 255, 0.045) 0deg 5deg,
+      rgba(255, 255, 255, 0) 5deg 13deg
+    );
+  pointer-events: none;
+}
+
+/* Headline, as in savor-homepage.png: "SMALL SHOP." in white, then
+   "BIG / COLLECTION." much larger in yellow; thick dark outline, drop
+   shadow, rising slightly. The yellow line is the <em> in the setting. */
+.jax-hero__heading {
+  --jax-ink: #141828;
+  margin: 0.2em 0 2.4rem;
+  font-size: min(11.5cqi, 6.4rem);
+  line-height: 0.92;
+  letter-spacing: 0.01em;
+  transform: rotate(-4deg);
+  transform-origin: center;
+  text-shadow: 0.04em 0 0 var(--jax-ink), -0.04em 0 0 var(--jax-ink), 0 0.04em 0 var(--jax-ink),
+    0 -0.04em 0 var(--jax-ink), 0.03em 0.03em 0 var(--jax-ink), -0.03em 0.03em 0 var(--jax-ink),
+    0.03em -0.03em 0 var(--jax-ink), -0.03em -0.03em 0 var(--jax-ink), 0.07em 0.09em 0 var(--jax-ink);
+}
+
+@media screen and (min-width: 990px) {
+  .jax-hero__heading {
+    transform-origin: left center;
+  }
 }
 
 .jax-hero__heading em {
+  position: relative;
+  display: block;
+  padding-bottom: 0.12em;
+  font-size: 1.65em;
   font-style: normal;
+  line-height: 0.9;
   color: var(--jax-yellow, #ffcf33);
 }
 
-/* Crayon swoosh under the headline (shared shape from jax-brand.css). */
-.jax-hero__heading::after {
+/* Crayon swoosh under "COLLECTION." (shared shape from jax-brand.css). */
+.jax-hero__heading em::after {
   content: '';
   position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: min(100%, 6.5em);
-  height: 0.16em;
-  transform: translateX(-50%);
+  left: 12%;
+  right: 0;
+  bottom: -0.04em;
+  height: 0.13em;
   background-color: var(--jax-yellow, #ffcf33);
   -webkit-mask: var(--jax-swoosh) no-repeat center / 100% 100%;
   mask: var(--jax-swoosh) no-repeat center / 100% 100%;
   pointer-events: none;
 }
 
-@media screen and (min-width: 990px) {
-  .jax-hero__heading::after {
-    left: 0;
-    transform: none;
-  }
-}
-
 .jax-hero__subheading {
   margin: 0 0 2.4rem;
-  font-size: clamp(1.6rem, 2vw, 2rem);
+  font-size: clamp(1.7rem, 2vw, 2.2rem);
   font-weight: var(--font-body-weight-bold);
   line-height: 1.4;
+}
+
+/* Yellow pill button with arrow. */
+.jax-hero__button {
+  --buttons-radius: 4rem;
+  --buttons-radius-outset: 4rem;
+  gap: 1rem;
+  min-height: 5.2rem;
+  padding: 0 3.2rem;
+  font-size: 1.7rem;
+  font-weight: var(--font-body-weight-bold);
+  letter-spacing: 0;
+}
+
+.jax-hero__button-icon {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.jax-hero__button-icon svg {
+  width: 100%;
+  height: 100%;
 }
 
 /* ---------- Card stage ---------- */
@@ -155,7 +210,7 @@
   height: 100%;
   transform: perspective(1000px) translateY(calc(var(--jax-active) * -1.2rem)) rotateX(var(--jax-tilt-x))
     rotateY(var(--jax-tilt-y)) scale(calc(1 + var(--jax-active) * 0.05));
-  transform-style: preserve-3d;
+  /* No preserve-3d: the card is flat, and 3D contexts make Safari flicker blend modes. */
 }
 
 .jax-card.is-active .jax-card__rotator {

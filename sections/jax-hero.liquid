@@ -64,7 +64,10 @@
             role="link" aria-disabled="true"
           {% endif %}
         >
-          {{- section.settings.button_label | escape -}}
+          <span>{{- section.settings.button_label | escape -}}</span>
+          <span class="svg-wrapper jax-hero__button-icon" aria-hidden="true">
+            {{- 'icon-arrow.svg' | inline_asset_content -}}
+          </span>
         </a>
       {%- endif -%}
     </div>
@@ -122,7 +125,7 @@
       "type": "inline_richtext",
       "id": "heading",
       "label": "Headline",
-      "info": "Italic text is shown in brand yellow.",
+      "info": "Text in italics becomes the large yellow line, e.g. italicize \"Big Collection.\"",
       "default": "Small Shop. <em>Big Collection.</em>"
     },
     {
