@@ -1,0 +1,123 @@
+{% comment %}
+  Renders one interactive holo card for sections/jax-hero.liquid.
+
+  Accepts:
+  - block: {Object} The section block (type "card").
+  - offset: {Number} Doubled slot offset from the center (-2, -1, 0, 1, 2).
+  - z: {Number} Resting stacking order (center card highest).
+  - delay: {Number} Stagger delay in ms for the touch shine sweep.
+  - priority: {Boolean} True for the likely LCP card (fetchpriority high).
+  - section_index: {Number} section.index, to decide eager vs lazy loading.
+
+  Usage:
+  {% render 'jax-holo-card', block: block, offset: 0, z: 10, delay: 0, priority: true, section_index: 1 %}
+{% endcomment %}
+
+{%- liquid
+  assign product = block.settings.product
+  assign image = block.settings.card_image
+  if image == blank and product != blank
+    assign image = product.featured_image
+  endif
+
+  # Finish: Auto reads custom.finish. "Normal", blank or missing -> common; any other value -> holo.
+  assign finish = block.settings.finish
+  if finish == 'auto'
+    assign finish = 'common'
+    if product != blank
+      assign finish_field = product.metafields.custom.finish
+      if finish_field != blank
+        if finish_field.type contains 'list.'
+          assign finish_raw = finish_field.value | first
+        else
+          assign finish_raw = finish_field.value
+        endif
+        assign finish_raw = finish_raw | append: '' | strip | downcase
+        if finish_raw != blank and finish_raw != 'normal'
+          assign finish = 'holo'
+        endif
+      endif
+    endif
+  endif
+
+  assign depth = offset | abs | at_most: 1
+
+  if section_index == 1
+    assign loading = 'eager'
+  else
+    assign loading = 'lazy'
+  endif
+
+  if priority
+    assign fetch_priority = 'high'
+  else
+    assign fetch_priority = 'auto'
+  endif
+
+  if product != blank
+    assign tag = 'a'
+    assign image_alt = ''
+  else
+    assign tag = 'div'
+    assign image_alt = image.alt | escape
+  endif
+-%}
+
+{%- capture card_style -%}
+  --jax-off: {{ offset }}; --jax-z: {{ z }}; --jax-depth: {{ depth }}; --jax-rest-rotate: {{ block.settings.rotation }}deg; --jax-delay: {{ delay }}ms;
+{%- endcapture -%}
+
+{%- if image == blank and product == blank -%}
+  {%- if request.design_mode -%}
+    <div class="jax-card jax-card--placeholder" style="{{ card_style }}" {{ block.shopify_attributes }}>
+      <span class="jax-card__rotator">
+        <span class="jax-card__front">
+          <span class="jax-card__placeholder-text">Choose a product or card image</span>
+        </span>
+      </span>
+    </div>
+  {%- endif -%}
+{%- else -%}
+  <{{ tag }}
+    {% if product != blank %}
+      href="{{ product.url }}"
+    {% endif %}
+    class="jax-card"
+    data-finish="{{ finish }}"
+    style="{{ card_style }}"
+    {{ block.shopify_attributes }}
+  >
+    {%- if product != blank -%}
+      <span class="visually-hidden">
+        {{- product.title | escape }}, {{ product.price | money -}}
+        {%- unless product.available %}, {{ 'products.product.sold_out' | t }}{% endunless -%}
+      </span>
+    {%- endif -%}
+    <span class="jax-card__rotator">
+      <span class="jax-card__front">
+        {%- if image != blank -%}
+          {{
+            image
+            | image_url: width: 900
+            | image_tag:
+              class: 'jax-card__image',
+              widths: '300, 450, 600, 750, 900',
+              sizes: '(min-width: 990px) 300px, 42vw',
+              loading: loading,
+              fetchpriority: fetch_priority,
+              alt: image_alt
+          }}
+        {%- endif -%}
+        {%- if finish == 'holo' -%}
+          <span class="jax-card__foil"></span>
+        {%- endif -%}
+        <span class="jax-card__glare"></span>
+        {%- if product != blank and product.available == false -%}
+          <span class="badge jax-card__badge color-{{ settings.sold_out_badge_color_scheme }}" aria-hidden="true">
+            {{- 'products.product.sold_out' | t -}}
+          </span>
+        {%- endif -%}
+      </span>
+    </span>
+  </{{ tag }}>
+{%- endif -%}

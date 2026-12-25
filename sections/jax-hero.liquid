@@ -1,0 +1,269 @@
+{% comment %}
+  Jax Card Shop — interactive holo card hero.
+  Original implementation (CSS + vanilla JS). The visual reference
+  simeydotme/pokemon-cards-css is GPL-3.0; none of its code or textures are used.
+  Spec: .claude/feature/pokemon_interactive_section/feature.md
+{% endcomment %}
+{{ 'jax-hero.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'jax-hero.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign card_count = section.blocks.size
+
+  case section.settings.effect_strength
+    when 'subtle'
+      assign strength = 0.6
+    when 'strong'
+      assign strength = 1.35
+    else
+      assign strength = 1
+  endcase
+
+  case section.settings.height
+    when 'small'
+      assign card_max = '22rem'
+    when 'large'
+      assign card_max = '30rem'
+    else
+      assign card_max = '26rem'
+  endcase
+-%}
+
+<jax-hero
+  class="jax-hero color-{{ section.settings.color_scheme }} gradient"
+  style="--jax-strength: {{ strength }};"
+>
+  <div class="jax-hero__inner page-width section-{{ section.id }}-padding">
+    <div class="jax-hero__content">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="jax-hero__heading h0 inline-richtext">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.subheading != blank -%}
+        <p class="jax-hero__subheading">{{ section.settings.subheading | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <a
+          class="button button--primary jax-hero__button"
+          {% if section.settings.button_link != blank %}
+            href="{{ section.settings.button_link }}"
+          {% else %}
+            role="link" aria-disabled="true"
+          {% endif %}
+        >
+          <span>{{- section.settings.button_label | escape -}}</span>
+          <span class="svg-wrapper jax-hero__button-icon" aria-hidden="true">
+            {{- 'icon-arrow.svg' | inline_asset_content -}}
+          </span>
+        </a>
+      {%- endif -%}
+    </div>
+
+    <div class="jax-hero__cards">
+      <div
+        class="jax-hero__stage"
+        style="--jax-count: {{ card_count | at_least: 1 }}; --jax-card-max: {{ card_max }}; --jax-card-spacing: {{ section.settings.card_spacing }};"
+      >
+        {%- for block in section.blocks -%}
+          {%- liquid
+            # Doubled offset from the center slot: 3 cards -> -2, 0, 2; 2 cards -> -1, 1; 1 card -> 0.
+            assign offset = forloop.index0 | times: 2 | minus: card_count | plus: 1
+            assign distance = offset | abs
+            assign z = 10 | minus: distance
+            assign delay = forloop.index0 | times: 160
+
+            # The center card (or the first of two) is the likely LCP image.
+            assign priority = false
+            if section.index == 1
+              if offset == 0 or offset == -1
+                assign priority = true
+              endif
+            endif
+          -%}
+          {%- render 'jax-holo-card',
+            block: block,
+            offset: offset,
+            z: z,
+            delay: delay,
+            priority: priority,
+            section_index: section.index
+          -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</jax-hero>
+
+{% schema %}
+{
+  "name": "Jax hero",
+  "tag": "section",
+  "class": "section section-jax-hero",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Text"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Headline",
+      "info": "Text in italics becomes the large yellow line, e.g. italicize \"Big Collection.\"",
+      "default": "Small Shop. <em>Big Collection.</em>"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Tagline",
+      "default": "From my collection to yours."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop Pokémon Cards"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Cards"
+    },
+    {
+      "type": "select",
+      "id": "effect_strength",
+      "label": "Effect strength",
+      "options": [
+        { "value": "subtle", "label": "Subtle" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "strong", "label": "Strong" }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "range",
+      "id": "card_spacing",
+      "label": "Card spacing",
+      "info": "How far apart the cards sit, as a percentage of card width. Lower values overlap more.",
+      "min": 30,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "default": 55
+    },
+    {
+      "type": "select",
+      "id": "height",
+      "label": "Card size",
+      "options": [
+        { "value": "small", "label": "Small" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "large", "label": "Large" }
+      ],
+      "default": "large"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-3"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.all.padding.padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.all.padding.padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product",
+          "info": "The card links to this product. Its title, price and stock status are used for the accessible label and Sold out badge."
+        },
+        {
+          "type": "image_picker",
+          "id": "card_image",
+          "label": "Card image",
+          "info": "Clean, cropped card front (63:88). If empty, the product's main photo is used."
+        },
+        {
+          "type": "select",
+          "id": "finish",
+          "label": "Finish",
+          "info": "Auto reads the product's custom.finish metafield: Normal or blank is Common, anything else is Holo.",
+          "options": [
+            { "value": "auto", "label": "Auto (from product)" },
+            { "value": "common", "label": "Common (gloss)" },
+            { "value": "holo", "label": "Holo (rainbow foil)" }
+          ],
+          "default": "auto"
+        },
+        {
+          "type": "range",
+          "id": "rotation",
+          "label": "Resting angle",
+          "min": -30,
+          "max": 30,
+          "step": 1,
+          "unit": "°",
+          "default": 0
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Jax hero",
+      "blocks": [
+        { "type": "card", "settings": { "rotation": -15 } },
+        { "type": "card", "settings": { "rotation": 0 } },
+        { "type": "card", "settings": { "rotation": 15 } }
+      ]
+    }
+  ]
+}
+{% endschema %}
