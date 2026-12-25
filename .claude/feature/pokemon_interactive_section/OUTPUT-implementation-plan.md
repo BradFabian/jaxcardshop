@@ -310,5 +310,7 @@ The file names follow CLAUDE.md (`jax-hero`) rather than the generic `section-[n
 
 ## Open Questions
 
-- Image approval (setup step 4).
-- The exact `custom.finish` field type and values (setup step 3).
+None. Resolved on 2026-12-24:
+
+- Image approval: confirmed (setup step 4).
+- `custom.finish` is a single value; Auto handles it without code changes (setup step 3).

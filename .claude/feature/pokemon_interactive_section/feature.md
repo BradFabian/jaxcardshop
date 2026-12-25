@@ -286,5 +286,7 @@ A new `jax-hero` section built from scratch with our own CSS and plain JavaScrip
 
 ### Needs Client Clarification
 
-- **Image source and approval:** the three scans look like official digital card images rather than the shop's own scans. Please confirm they're approved for use in the hero, as CLAUDE.md requires approved card images.
-- **Exact `custom.finish` values:** check how the values are actually stored, including their capitalization, on a real product during the build.
+All items resolved on 2026-12-24:
+
+- **Image source and approval:** confirmed as part of admin setup task 4.
+- **`custom.finish` field type:** a single value, not a list. Auto trims and lowercases it, so "Normal" in any capitalization gives Common.
