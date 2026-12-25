@@ -1,42 +1,46 @@
 {
   "sections": {
-    "image_banner": {
-      "type": "image-banner",
+    "jax_hero": {
+      "type": "jax-hero",
       "blocks": {
-        "heading": {
-          "type": "heading",
+        "card_left": {
+          "type": "card",
           "settings": {
-            "heading": "Browse our latest products",
-            "heading_size": "h0"
+            "finish": "auto",
+            "rotation": -15
           }
         },
-        "button": {
-          "type": "buttons",
+        "card_center": {
+          "type": "card",
           "settings": {
-            "button_label_1": "Shop all",
-            "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": true,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
+            "finish": "auto",
+            "rotation": 0
+          }
+        },
+        "card_right": {
+          "type": "card",
+          "settings": {
+            "finish": "auto",
+            "rotation": 15
           }
         }
       },
       "block_order": [
-        "heading",
-        "button"
+        "card_left",
+        "card_center",
+        "card_right"
       ],
       "settings": {
-        "image_overlay_opacity": 40,
-        "image_height": "large",
-        "desktop_content_position": "bottom-center",
-        "show_text_box": false,
-        "image_behavior": "none",
-        "desktop_content_alignment": "center",
+        "heading": "Small Shop. <em>Big Collection.</em>",
+        "subheading": "From my collection to yours.",
+        "button_label": "Shop Pokémon Cards",
+        "button_link": "shopify://collections/all",
+        "effect_strength": "medium",
+        "card_spacing": 55,
+        "height": "large",
         "color_scheme": "scheme-3",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": false,
-        "show_text_below": false
+        "padding_top": 48,
+        "padding_bottom": 48
       }
     },
     "featured_collection": {
@@ -69,7 +73,7 @@
     }
   },
   "order": [
-    "image_banner",
+    "jax_hero",
     "featured_collection"
   ]
 }
