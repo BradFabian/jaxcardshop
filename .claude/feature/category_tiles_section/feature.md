@@ -3,7 +3,7 @@
 ## Brief
 
 Our client wnats a section on the homepage that will allow to display any catgeory or collection and add an link to collection and an icon to represent the collection. This has to be fully repsonsive and mobile friednly.
-Section block can be used anywhere on the homepage.
+Section block can be used anywhere on the homepage. An reference for style can be found on the screenshot in the folder references aswell as the image savor-homepage.png in the pokemon_interactive_section -> reference folder.
 
 ---
 
