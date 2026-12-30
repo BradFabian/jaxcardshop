@@ -215,6 +215,7 @@ Custom section `jax-category-tiles` (Liquid + CSS, no JavaScript), one block per
 - Suggested files: `sections/jax-category-tiles.liquid`, `assets/jax-category-tiles.css`, `snippets/jax-category-icon.liquid` (inline SVGs).
 - Reference: `reference/Screenshot 2026-12-30 at 10.14.24 AM.png` and `.claude/references/savor-homepage.png` (the brief's path to savor-homepage.png is outdated).
 - After real-phone review, decide whether the homepage instance stays on Grid or switches to Swipe.
+- 2026-12-30 editor review: client prefers the built version over the mockup — keep Dawn's thin arrow, current tile height and label weight. First tile links to "Shop All Pokemon" (no separate Pokémon collection) and keeps the collection title as its label.
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
