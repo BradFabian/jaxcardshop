@@ -64,24 +64,32 @@
         "tile_pokemon": {
           "type": "tile",
           "settings": {
+            "collection": "shop-all-cards",
+            "label": "",
             "icon": "collector-ball"
           }
         },
         "tile_rare_holo": {
           "type": "tile",
           "settings": {
+            "collection": "rare-holo",
+            "label": "",
             "icon": "sparkles"
           }
         },
         "tile_bundles": {
           "type": "tile",
           "settings": {
+            "collection": "card-bundles",
+            "label": "",
             "icon": "card-stack"
           }
         },
         "tile_under_5": {
           "type": "tile",
           "settings": {
+            "collection": "under-5",
+            "label": "",
             "icon": "price-tag"
           }
         }
