@@ -58,6 +58,57 @@
         "padding_bottom": 48
       }
     },
+    "jax_category_tiles": {
+      "type": "jax-category-tiles",
+      "blocks": {
+        "tile_pokemon": {
+          "type": "tile",
+          "settings": {
+            "collection": "shop-all-cards",
+            "label": "",
+            "icon": "collector-ball"
+          }
+        },
+        "tile_rare_holo": {
+          "type": "tile",
+          "settings": {
+            "collection": "rare-holo",
+            "label": "",
+            "icon": "sparkles"
+          }
+        },
+        "tile_bundles": {
+          "type": "tile",
+          "settings": {
+            "collection": "card-bundles",
+            "label": "",
+            "icon": "card-stack"
+          }
+        },
+        "tile_under_5": {
+          "type": "tile",
+          "settings": {
+            "collection": "under-5",
+            "label": "",
+            "icon": "price-tag"
+          }
+        }
+      },
+      "block_order": [
+        "tile_pokemon",
+        "tile_rare_holo",
+        "tile_bundles",
+        "tile_under_5"
+      ],
+      "settings": {
+        "heading": "",
+        "columns_desktop": 4,
+        "mobile_layout": "grid",
+        "color_scheme": "scheme-1",
+        "padding_top": 60,
+        "padding_bottom": 16
+      }
+    },
     "featured_collection": {
       "type": "featured-collection",
       "settings": {
@@ -89,6 +140,7 @@
   },
   "order": [
     "jax_hero",
+    "jax_category_tiles",
     "featured_collection"
   ]
 }
