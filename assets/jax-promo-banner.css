@@ -8,6 +8,9 @@
   overflow: hidden;
   border-radius: 1.6rem;
   padding: 2.4rem 4rem;
+  /* Full-strength scheme text colour (Dawn body text is 75% opacity, which
+     turns white into grey on the blue background). */
+  color: rgb(var(--color-foreground));
 }
 
 /* ---------- Background layers ---------- */

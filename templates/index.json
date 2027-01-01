@@ -145,7 +145,7 @@
         "heading": "Collect • Trade • Grow",
         "subtext": "Buy, sell and trade cards with a fellow collector.",
         "button_label": "Trade With Us",
-        "button_link": "",
+        "button_link": "shopify://pages/trade-with-us",
         "color_scheme": "scheme-3",
         "show_stripes": true,
         "overlay_opacity": 40,
