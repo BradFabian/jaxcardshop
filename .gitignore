@@ -4,3 +4,6 @@ node_modules/
 .shopify/
 .claude/settings.local.json
 *.log
+
+# Personal photos: this repo is public, keep them in Shopify Files only
+.claude/feature/meet_jax_section/reference/
