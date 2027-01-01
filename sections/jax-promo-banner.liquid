@@ -1,0 +1,277 @@
+{% comment %}
+  Jax Card Shop — promo banner.
+  Liquid + CSS only. Three columns: image (raven mascot by default) | heading + subtext | button.
+  Every "•" in the heading is shown in brand yellow and hidden from screen readers.
+  Spec: .claude/feature/marketing_banner_section/feature.md
+{% endcomment %}
+{{ 'jax-promo-banner.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign heading = section.settings.heading
+  assign subtext = section.settings.subtext
+  assign show_button = false
+  if section.settings.button_label != blank and section.settings.button_link != blank
+    assign show_button = true
+  endif
+
+  assign show_section = true
+  if heading == blank and subtext == blank and show_button == false
+    assign show_section = false
+  endif
+
+  assign banner_classes = 'jax-banner color-' | append: section.settings.color_scheme | append: ' gradient'
+  if section.settings.mobile_show_image == false
+    assign banner_classes = banner_classes | append: ' jax-banner--hide-image-mobile'
+  endif
+  if section.settings.background_image != blank
+    assign banner_classes = banner_classes | append: ' jax-banner--has-bg'
+  endif
+-%}
+
+{%- if show_section -%}
+  <div class="page-width section-{{ section.id }}-padding">
+    <div class="{{ banner_classes }}">
+      {%- if section.settings.background_image != blank -%}
+        {{
+          section.settings.background_image
+          | image_url: width: 1500
+          | image_tag:
+            widths: '750, 1100, 1500, 2000',
+            sizes: '(min-width: 1200px) 1200px, 100vw',
+            loading: 'lazy',
+            alt: '',
+            class: 'jax-banner__bg'
+        }}
+        <span
+          class="jax-banner__overlay"
+          style="opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};"
+          aria-hidden="true"
+        ></span>
+      {%- endif -%}
+
+      {%- if section.settings.show_stripes -%}
+        <span class="jax-banner__stripes" aria-hidden="true"></span>
+      {%- endif -%}
+
+      {%- if show_button and section.settings.mobile_full_link -%}
+        <a
+          class="jax-banner__overlay-link"
+          href="{{ section.settings.button_link }}"
+          tabindex="-1"
+          aria-hidden="true"
+        ></a>
+      {%- endif -%}
+
+      <div class="jax-banner__content">
+        <div class="jax-banner__media">
+          {%- if section.settings.image != blank -%}
+            {{
+              section.settings.image
+              | image_url: width: 300
+              | image_tag:
+                width: 150,
+                loading: 'lazy',
+                alt: section.settings.image_alt,
+                class: 'jax-banner__image'
+            }}
+          {%- else -%}
+            <img
+              class="jax-banner__image"
+              src="{{ 'raven-mascot.png' | asset_url }}"
+              width="259"
+              height="183"
+              loading="lazy"
+              alt="{{ section.settings.image_alt | escape }}"
+            >
+          {%- endif -%}
+        </div>
+
+        {%- if section.settings.show_divider -%}
+          <span class="jax-banner__divider" aria-hidden="true"></span>
+        {%- endif -%}
+
+        <div class="jax-banner__text">
+          {%- if heading != blank -%}
+            <h2 class="jax-banner__heading h1">
+              {{- heading | escape | replace: '•', '<span class="jax-banner__dot" aria-hidden="true">•</span>' -}}
+            </h2>
+          {%- endif -%}
+          {%- if subtext != blank -%}
+            <p class="jax-banner__subtext">{{ subtext | escape }}</p>
+          {%- endif -%}
+        </div>
+
+        {%- if show_button -%}
+          <div class="jax-banner__action">
+            <a class="button button--primary jax-banner__button" href="{{ section.settings.button_link }}">
+              <span>{{- section.settings.button_label | escape -}}</span>
+              <span class="svg-wrapper jax-banner__button-icon" aria-hidden="true">
+                {{- 'icon-arrow.svg' | inline_asset_content -}}
+              </span>
+            </a>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Promo banner",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image",
+      "info": "Optional. When empty, the raven mascot is shown."
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image alt text",
+      "info": "Leave empty if the image is decorative."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_divider",
+      "label": "Show divider",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Text"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Collect • Trade • Grow",
+      "info": "Any • is shown in yellow."
+    },
+    {
+      "type": "text",
+      "id": "subtext",
+      "label": "Subtext",
+      "default": "Buy, sell and trade cards with a fellow collector."
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Trade With Us"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "info": "The button only shows when a label and a link are set."
+    },
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-3"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stripes",
+      "label": "Show diagonal stripes",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image",
+      "info": "Optional. Covers the colour background."
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Background image overlay",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "default": 40,
+      "info": "Darkens the background image so text stays readable."
+    },
+    {
+      "type": "header",
+      "content": "Mobile"
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_full_link",
+      "label": "Make whole banner clickable on mobile",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_show_image",
+      "label": "Show image on mobile",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.all.padding.padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.all.padding.padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    }
+  ],
+  "presets": [
+    {
+      "name": "Promo banner"
+    }
+  ]
+}
+{% endschema %}
