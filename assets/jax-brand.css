@@ -94,6 +94,52 @@ h1,
   }
 }
 
+/* ---------- Slim header after scrolling ----------
+   Dawn adds .scrolled-past-header once the full header is off screen. The
+   bottom margin makes up the height difference, so the page doesn't jump
+   (--header-height is the full height, set by Dawn's script). */
+.section-header {
+  --jax-slim-header: 6rem;
+  --jax-slim-logo: 4.8rem;
+}
+
+@media screen and (min-width: 990px) {
+  .section-header {
+    --jax-slim-header: 7.2rem;
+    --jax-slim-logo: 5.6rem;
+  }
+}
+
+.section-header.scrolled-past-header {
+  margin-bottom: max(0px, calc(var(--header-height, 0px) - var(--jax-slim-header)));
+}
+
+.scrolled-past-header .header-wrapper {
+  box-sizing: border-box;
+  height: var(--jax-slim-header);
+}
+
+.scrolled-past-header .header {
+  height: 100%;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.scrolled-past-header .header .header__heading-link {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.scrolled-past-header .header .header__heading-logo-wrapper {
+  width: var(--jax-slim-logo);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header__heading-logo-wrapper {
+    transition: none;
+  }
+}
+
 /* ---------- Image with text (Meet Jax; also used by Multirow) ---------- */
 .image-with-text {
   /* Scoped so product media keep their square corners. */
