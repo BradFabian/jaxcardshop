@@ -121,7 +121,7 @@
 }
 
 /* ---------- Social icons ---------- */
-.footer .footer__list-social {
+.footer .footer-block--newsletter .footer__list-social.list-social {
   flex-wrap: nowrap;
   justify-content: flex-start;
   margin: 0 -0.8rem;
@@ -315,6 +315,14 @@
   }
 }
 
+/* Two social icons per row, so extra networks don't squeeze the signup. */
+@media screen and (min-width: 990px) {
+  .footer .footer-block--newsletter .footer__list-social.list-social {
+    flex-wrap: wrap;
+    width: 8.8rem;
+  }
+}
+
 @media screen and (min-width: 990px) and (max-width: 1199px) {
   .footer .footer-block__brand-info {
     gap: 1.6rem;
@@ -330,5 +338,14 @@
   .footer .footer-block:has(.footer-block__brand-info) + .footer-block--menu,
   .footer .footer-block--newsletter {
     padding-left: 4.4rem;
+  }
+
+  /* No social accounts yet: spread the link columns into the free space. */
+  .footer .footer__content-top:not(:has(.footer__list-social)) .footer__blocks-wrapper {
+    gap: 6.4rem;
+  }
+
+  .footer .footer__content-top:not(:has(.footer__list-social)) .footer-block:has(.footer-block__brand-info) + .footer-block--menu {
+    padding-left: 6.4rem;
   }
 }
