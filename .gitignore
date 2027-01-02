@@ -4,3 +4,7 @@ node_modules/
 .shopify/
 .claude/settings.local.json
 *.log
+
+# Per-feature reference files can include personal photos, so keep them out of git.
+# Shared design references live in .claude/references/.
+.claude/feature/*/reference/

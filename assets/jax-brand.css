@@ -94,6 +94,65 @@ h1,
   }
 }
 
+/* ---------- Image with text (Meet Jax; also used by Multirow) ---------- */
+.image-with-text {
+  /* Scoped so product media keep their square corners. */
+  --media-radius: 1.6rem;
+}
+
+/* Yellow accent bar beside the first line, even when the heading wraps. */
+.image-with-text__heading {
+  position: relative;
+  padding-left: 0.6em;
+}
+
+.image-with-text__heading::before {
+  content: '';
+  position: absolute;
+  top: 0.2em;
+  left: 0;
+  width: 0.2em;
+  height: 0.9em;
+  border-radius: 0.05em;
+  background-color: var(--jax-yellow);
+}
+
+/* Flat layout (text has no background box): drop Dawn's box padding so text
+   lines up with the image and a tall text column doesn't crop the photo.
+   Overflow stays visible so the button's focus ring isn't clipped. */
+.image-with-text .image-with-text__content.background-transparent {
+  padding: 2.4rem 0 0;
+  overflow: visible;
+}
+
+@media screen and (min-width: 750px) {
+  .image-with-text .image-with-text__content.background-transparent {
+    padding: 0 0 0 4rem;
+  }
+
+  .image-with-text .image-with-text__grid--reverse .image-with-text__content.background-transparent {
+    padding: 0 4rem 0 0;
+  }
+}
+
+/* Same yellow pill as the hero and promo banner. */
+.image-with-text .button {
+  --buttons-radius: 4rem;
+  --buttons-radius-outset: 4rem;
+  min-height: 5.2rem;
+  padding: 0 3.2rem;
+  font-size: 1.7rem;
+  font-weight: var(--font-body-weight-bold);
+  letter-spacing: 0;
+}
+
+/* Text colour, not yellow: yellow is too faint on the off-white background. */
+.image-with-text .button:focus-visible {
+  outline: 0.3rem solid rgb(var(--color-foreground));
+  outline-offset: 0.3rem;
+  box-shadow: none;
+}
+
 /* ---------- Footer ---------- */
 .footer-block__heading {
   font-family: var(--font-heading-family);

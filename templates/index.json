@@ -154,12 +154,60 @@
         "padding_top": 12,
         "padding_bottom": 36
       }
+    },
+    "image_with_text": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Meet Jax",
+            "heading_size": "h1"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Hi, I'm Jax! I've always loved collecting trading cards, and now I'm excited to share part of my collection with other fans.</p><p>Jax Card Shop is my first business — helping collectors like you find great cards, rare pulls and new favorites.</p>",
+            "text_style": "body"
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "button_label": "Our Story →",
+            "button_link": "shopify://pages/about",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text",
+        "button"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/Smiling_Pokemon_Card_Collector.png",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "image_first",
+        "image_behavior": "none",
+        "content_layout": "no-overlap",
+        "desktop_content_position": "top",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "section_color_scheme": "scheme-1",
+        "color_scheme": "scheme-1",
+        "padding_top": 36,
+        "padding_bottom": 52
+      }
     }
   },
   "order": [
     "jax_hero",
     "jax_category_tiles",
     "featured_collection",
-    "jax_promo_banner"
+    "jax_promo_banner",
+    "image_with_text"
   ]
 }
