@@ -1,0 +1,334 @@
+/* Jax Card Shop footer. Loaded last in sections/footer.liquid so it follows
+   Dawn's footer, newsletter and social styles.
+   Desktop: badge + signup | link columns | social icons, then copyright + tagline.
+   Font sizes in rem (Dawn root: 1rem = 10px). */
+
+.footer {
+  --jax-footer-line: rgba(var(--color-foreground), 0.35);
+  --jax-footer-divider: 0.15rem solid rgba(var(--color-foreground), 0.85);
+  /* Subtle slant on the right of the top edge. */
+  clip-path: polygon(0 0, 78% 0, 100% 0.5rem, 100% 100%, 0 100%);
+  letter-spacing: 0;
+}
+
+.footer .footer__content-top {
+  padding-bottom: 2.4rem;
+}
+
+.footer .footer-block__heading {
+  margin-bottom: 0.6rem;
+  font-family: var(--font-heading-family);
+  font-size: 1.8rem;
+  font-weight: var(--font-heading-weight);
+  letter-spacing: 0;
+}
+
+/* ---------- Link columns ---------- */
+.footer .footer-block__details-content .list-menu__item--link {
+  color: rgb(var(--color-foreground));
+  font-size: 1.4rem;
+  text-decoration: none;
+}
+
+.footer .footer-block__details-content .list-menu__item--link:hover,
+.footer .footer-block__details-content .list-menu__item--active {
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+/* ---------- Badge + email signup ---------- */
+.footer .footer-block__brand-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  text-align: left;
+}
+
+.footer .footer-block__brand-info .footer-block__image-wrapper {
+  flex: 0 0 auto;
+  margin-bottom: 0;
+}
+
+.footer .footer-block__newsletter {
+  --inputs-radius: 12px;
+  --inputs-radius-outset: 13px;
+  --inputs-border-opacity: 0.85;
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 36rem;
+  text-align: left;
+}
+
+.footer .footer-block__newsletter-subtext {
+  max-width: 30rem;
+  margin: 0 0 1.2rem;
+  color: rgb(var(--color-foreground));
+  font-size: 1.4rem;
+  line-height: 1.4;
+}
+
+.footer .footer-block__newsletter .footer__newsletter {
+  align-items: flex-start;
+  margin: 0;
+}
+
+.footer .newsletter-form .field__label {
+  color: rgb(var(--color-foreground));
+  letter-spacing: 0;
+}
+
+.footer .newsletter-form .field__input:placeholder-shown:not(:focus) ~ .field__label {
+  left: 1.5rem;
+  font-size: 1.4rem;
+  line-height: 2.5rem;
+}
+
+.footer .newsletter-form .newsletter-form__message {
+  justify-content: flex-start;
+  color: rgb(var(--color-foreground));
+}
+
+/* Yellow submit tab. Dawn's resting-state rule has three classes, so these
+   selectors need four to win. */
+.footer .footer-block__newsletter .newsletter-form .newsletter-form__button {
+  right: 0;
+  width: 4.8rem;
+  border-radius: 0 var(--inputs-radius) var(--inputs-radius) 0;
+  background-color: var(--jax-yellow);
+  box-shadow: none;
+  color: #333333;
+}
+
+.footer .footer-block__newsletter .newsletter-form .newsletter-form__button:hover {
+  background-color: #ffd95c;
+}
+
+.footer .footer-block__newsletter .newsletter-form .newsletter-form__button:focus-visible {
+  outline: 0.2rem solid rgb(var(--color-foreground));
+  outline-offset: 0.3rem;
+}
+
+.footer .newsletter-form__button .svg-wrapper,
+.footer .newsletter-form__button .icon {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+.footer .newsletter-form__button .icon path {
+  stroke: currentColor;
+  stroke-width: 0.7;
+}
+
+/* ---------- Social icons ---------- */
+.footer .footer__list-social {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  margin: 0 -0.8rem;
+}
+
+.footer .list-social__link {
+  padding: 0.8rem;
+}
+
+.footer .list-social__link .svg-wrapper,
+.footer .list-social__link .icon {
+  width: 2.8rem;
+  height: 2.8rem;
+}
+
+/* ---------- Copyright + tagline ---------- */
+.footer .footer__content-bottom {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.jax-footer__bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.jax-footer__bottom::before {
+  content: '';
+  height: 0.1rem;
+  background-color: var(--jax-footer-line);
+}
+
+.footer .footer__copyright {
+  margin: 0;
+  text-align: left;
+}
+
+.footer .copyright__content {
+  color: rgb(var(--color-foreground));
+  font-size: 1.3rem;
+  letter-spacing: 0;
+}
+
+.jax-footer__tagline {
+  align-self: flex-start;
+  color: rgb(var(--color-foreground));
+  font-size: 1.8rem;
+  font-style: italic;
+  font-weight: var(--font-body-weight-bold);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  transform: rotate(-2deg);
+}
+
+.jax-footer__tagline p {
+  margin: 0;
+}
+
+/* Crayon swoosh under the right-hand part of the tagline. */
+.jax-footer__tagline::after {
+  content: '';
+  display: block;
+  width: 80%;
+  height: 1.2rem;
+  margin: 0.2rem 0 0 auto;
+  background-color: var(--jax-yellow);
+  -webkit-mask: var(--jax-swoosh) no-repeat center / 100% 100%;
+  mask: var(--jax-swoosh) no-repeat center / 100% 100%;
+}
+
+/* ---------- Mobile ---------- */
+@media screen and (max-width: 749px) {
+  .footer .footer-block.grid__item {
+    margin: 2.8rem 0;
+  }
+
+  .footer .footer-block.grid__item:first-child {
+    margin-top: 0;
+  }
+
+  .footer .footer-block__details-content {
+    margin-bottom: 0;
+  }
+
+  .footer .footer-block--newsletter {
+    align-items: flex-start;
+    margin-top: 0;
+  }
+
+  .jax-footer__bottom.page-width {
+    padding-right: 4rem;
+    padding-left: 4rem;
+  }
+}
+
+/* ---------- Tablet and up ---------- */
+@media screen and (min-width: 750px) {
+  .footer .footer__blocks-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3.2rem;
+  }
+
+  .footer .footer__blocks-wrapper > .footer-block {
+    flex: 1 1 0;
+    width: auto;
+    max-width: none;
+    padding: 0;
+  }
+
+  .footer .footer__blocks-wrapper > .footer-block:has(.footer-block__brand-info) {
+    flex: 1 0 100%;
+  }
+
+  .footer .footer-block__brand-info {
+    flex-direction: row;
+    align-items: center;
+    gap: 2.4rem;
+  }
+
+  .footer .footer-block--newsletter {
+    justify-content: flex-start;
+    margin-top: 2.4rem;
+  }
+
+  .jax-footer__bottom {
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.4rem 2rem;
+  }
+
+  .jax-footer__bottom::before {
+    flex: 1 0 100%;
+  }
+
+  .jax-footer__tagline {
+    align-self: center;
+  }
+}
+
+/* ---------- Desktop: one row with dividers ---------- */
+@media screen and (min-width: 990px) {
+  .footer .footer__content-top {
+    display: flex;
+    align-items: stretch;
+    gap: 2rem;
+  }
+
+  .footer .footer__blocks-wrapper {
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    gap: 2rem;
+    min-width: 0;
+  }
+
+  .footer .footer__blocks-wrapper > .footer-block {
+    flex: 0 1 auto;
+  }
+
+  .footer .footer__blocks-wrapper > .footer-block:has(.footer-block__brand-info) {
+    flex: 1 1 33rem;
+    min-width: 0;
+    max-width: 46rem;
+  }
+
+  .footer .footer-block:has(.footer-block__brand-info) + .footer-block--menu {
+    margin-left: auto;
+    padding-left: 2rem;
+    border-left: var(--jax-footer-divider);
+  }
+
+  .footer .footer-block__details-content .list-menu__item--link {
+    padding: 0;
+    line-height: 2.4rem;
+    white-space: nowrap;
+  }
+
+  .footer .footer-block__details-content > li {
+    margin-right: 0;
+    line-height: 2.4rem;
+  }
+
+  .footer .footer-block--newsletter {
+    flex: 0 0 auto;
+    align-items: flex-start;
+    margin-top: 0;
+    padding-left: 2rem;
+    border-left: var(--jax-footer-divider);
+  }
+}
+
+@media screen and (min-width: 990px) and (max-width: 1199px) {
+  .footer .footer-block__brand-info {
+    gap: 1.6rem;
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  .footer .footer__content-top,
+  .footer .footer__blocks-wrapper {
+    gap: 4.4rem;
+  }
+
+  .footer .footer-block:has(.footer-block__brand-info) + .footer-block--menu,
+  .footer .footer-block--newsletter {
+    padding-left: 4.4rem;
+  }
+}
