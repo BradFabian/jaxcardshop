@@ -45,5 +45,5 @@ Generated: 2027-01-01
 
 ### Needs the Owner (Shopify admin)
 
-- Instagram and YouTube URLs (Theme settings > Social media). Icons and the second divider stay hidden until then.
+- Social URLs (Theme settings > Social media). Planned: Instagram, TikTok, YouTube and Facebook, all run by Jax's dad, but not at launch. The owner wants `#` placeholders kept so all four icons show until the accounts exist; replace each with the real address later. The footer is designed for zero to four icons (two per row on desktop); with none, the second divider is hidden and the link columns spread out.
 - Menus footer-trade and footer-about need the links in the screenshot, and pages for "How Trading Works" and "Trade FAQs".
